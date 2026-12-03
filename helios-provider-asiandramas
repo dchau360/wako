@@ -1,0 +1,29 @@
+{
+  "nyaa": {
+    "name": "Nyaa",
+    "enabled": true,
+    "languages": ["en"],
+    "base_url": "https://nyaa.si",
+    "response_type": "text",
+    "anime": {
+      "query": "/?q={query}&c=1_2&f=0",
+      "keywords": "{title} {episode}"
+    },
+    "episode": {
+      "query": "/?q={query}&c=4_0&f=0",
+      "keywords": "{title} S{seasonCode}E{episodeCode}"
+    },
+    "movie": {
+      "query": "/?q={query}&c=0_0&f=0",
+      "keywords": "{title}"
+    },
+    "html_parser": {
+      "row": "doc.querySelectorAll('table.torrent-list tr')",
+      "title": "row.querySelector('td:nth-child(2) a:not(.comments)').textContent",
+      "peers": "row.querySelector('td:nth-child(8)').textContent",
+      "seeds": "row.querySelector('td:nth-child(6)').textContent",
+      "size": "row.querySelector('td:nth-child(4)').textContent",
+      "url": "row.querySelector('td:nth-child(3) a:not(.fa-download)').getAttribute('href')"
+    }
+  }
+}
